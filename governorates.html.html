@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>المحافظات</title>
+<header class="main-header">
+
+  <!-- LOGO -->
+  <a href="index.html#home" class="logo-btn">
+    <i class="fas fa-home"></i> DARK<span>OM</span>
+  </a>
+
+  <!-- SEARCH -->
+  <div class="search-box">
+    <input type="text" placeholder="ابحث عن مدينة، نوع العقار...">
+    <button>بحث</button>
+  </div>
+
+  <!-- AUTH -->
+  <div class="auth-buttons" id="authArea">
+    <a href="login.html" class="auth-btn login">تسجيل دخول</a>
+    <a href="register.html" class="auth-btn register">إنشاء حساب</a>
+  </div>
+
+</header>
+<style>
+
+body{
+  margin:0;
+  background:#0b1220;
+  font-family:Arial;
+  color:white;
+}
+
+/* GRID خاص بدون تعارض */
+.cities-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+  padding:30px;
+}
+
+/* CARD خاص */
+.city-card{
+  background:#111827;
+  border:2px solid #0a1a3a;
+  border-radius:14px;
+  padding:25px;
+  text-align:center;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.city-card:hover{
+  transform:scale(1.05);
+  border-color:#2563eb;
+}
+
+.city-card h3{
+  margin:0;
+  font-size:20px;
+}
+
+.city-card p{
+  font-size:12px;
+  opacity:0.7;
+}
+
+</style>
+</head>
+
+<body>
+
+
+
+<div class="cities-grid">
+
+  <div class="city-card" onclick="go('damascus')">
+    <h3>دمشق</h3>
+    <p>إعلانات دمشق</p>
+  </div>
+
+  <div class="city-card" onclick="go('aleppo')">
+    <h3>حلب</h3>
+    <p>إعلانات حلب</p>
+  </div>
+
+  <div class="city-card" onclick="go('homs')">
+    <h3>حمص</h3>
+    <p>إعلانات حمص</p>
+  </div>
+
+  <div class="city-card" onclick="go('latakia')">
+    <h3>اللاذقية</h3>
+    <p>إعلانات اللاذقية</p>
+  </div>
+
+</div>
+
+<script>
+function go(city){
+  window.location.href = "city.html?city=" + city;
+}
+</script>
+<script>
+function renderAuth(){
+  const authArea = document.getElementById("authArea");
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  if(user && user.loggedIn){
+    authArea.innerHTML = `
+      <span style="color:white;font-weight:bold;">👋 ${user.name}</span>
+      <button class="auth-btn login" onclick="logout()">خروج</button>
+    `;
+  }
+}
+
+function logout(){
+  localStorage.removeItem("user");
+  location.reload();
+}
+
+document.addEventListener("DOMContentLoaded", renderAuth);
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  enableLiveSearch();
+});
+</script>
+</body>
+</html>

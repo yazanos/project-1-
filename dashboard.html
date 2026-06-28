@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>لوحة التحكم - DARKOM</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="main-header">
+
+  <!-- LOGO -->
+  <a href="index.html#home" class="logo-btn">
+    <i class="fas fa-home"></i> DARK<span>OM</span>
+  </a>
+
+  <!-- SEARCH -->
+  <div class="search-box">
+    <input type="text" placeholder="ابحث عن مدينة، نوع العقار...">
+    <button>بحث</button>
+  </div>
+
+  <!-- AUTH -->
+  <div class="auth-buttons" id="authArea">
+    <a href="login.html" class="auth-btn login">تسجيل دخول</a>
+    <a href="register.html" class="auth-btn register">إنشاء حساب</a>
+  </div>
+
+</header>
+
+
+<!-- DASHBOARD -->
+<section class="properties">
+
+<div class="container">
+
+  <h2 class="section-title">لوحة التحكم</h2>
+
+  <!-- STATS -->
+  <div class="features-grid">
+
+    <div class="feature-box">
+      <div class="icon"><i class="fas fa-home"></i></div>
+      <h3>إجمالي العقارات</h3>
+      <p id="totalProps">0</p>
+    </div>
+
+    <div class="feature-box">
+      <div class="icon"><i class="fas fa-eye"></i></div>
+      <h3>إجمالي المشاهدات</h3>
+      <p>5,430</p>
+    </div>
+
+    <div class="feature-box">
+      <div class="icon"><i class="fas fa-star"></i></div>
+      <h3>المميزة</h3>
+      <p>3</p>
+    </div>
+
+  </div>
+
+  <h2 class="section-title">عقاراتي</h2>
+
+  <div class="properties-grid" id="grid"></div>
+
+</div>
+
+</section>
+
+
+<script>
+// ================= AUTH =================
+function renderAuth(){
+  const authArea = document.getElementById("authArea");
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  if(user && user.loggedIn){
+    authArea.innerHTML = `
+      <span style="color:white;font-weight:bold;">👋 ${user.name}</span>
+      <button class="auth-btn login" onclick="logout()">خروج</button>
+    `;
+  } else {
+    authArea.innerHTML = `
+      <a href="login.html" class="auth-btn login">دخول</a>
+      <a href="register.html" class="auth-btn register">إنشاء حساب</a>
+    `;
+  }
+}
+
+function logout(){
+  localStorage.removeItem("user");
+  location.href = "index.html";
+}
+
+
+// ================= PROPERTIES =================
+function getProperties(){
+  return JSON.parse(localStorage.getItem("properties")) || [];
+}
+
+function saveProperties(data){
+  localStorage.setItem("properties", JSON.stringify(data));
+}
+
+function renderProperties(){
+
+  const grid = document.getElementById("grid");
+  const data = getProperties();
+
+  document.getElementById("totalProps").innerText = data.length;
+
+  grid.innerHTML = "";
+
+  data.forEach(p => {
+
+    grid.innerHTML += `
+      <div class="card">
+
+        <div class="card-image">
+          <img src="${p.image || 'https://placehold.co/400x300'}">
+        </div>
+
+        <div class="card-content">
+
+          <h3>${p.title}</h3>
+          <p>${p.city || ""}</p>
+          <div class="price">${p.price || ""}</div>
+
+          <br>
+
+          <button class="btn">تعديل</button>
+          <button class="btn" onclick="deleteProperty(${p.id})">حذف</button>
+
+        </div>
+      </div>
+    `;
+  });
+}
+
+
+// ================= DELETE =================
+function deleteProperty(id){
+
+  let data = getProperties();
+
+  data = data.filter(p => p.id !== id);
+
+  saveProperties(data);
+
+  renderProperties();
+}
+
+
+// ================= INIT =================
+document.addEventListener("DOMContentLoaded", () => {
+  renderAuth();
+  renderProperties();
+});
+</script>
+<script>
+function renderAuth(){
+  const authArea = document.getElementById("authArea");
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  if(user && user.loggedIn){
+    authArea.innerHTML = `
+      <span style="color:white;font-weight:bold;">👋 ${user.name}</span>
+      <button class="auth-btn login" onclick="logout()">خروج</button>
+    `;
+  }
+}
+
+function logout(){
+  localStorage.removeItem("user");
+  location.reload();
+}
+
+document.addEventListener("DOMContentLoaded", renderAuth);
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  enableLiveSearch();
+});
+</script>
+</body>
+</html>

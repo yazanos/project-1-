@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>تفاصيل العقار - DARKOM</title>
+
+<link rel="stylesheet" href="style.css">
+<header class="main-header">
+
+  <!-- LOGO -->
+  <a href="index.html#home" class="logo-btn">
+    <i class="fas fa-home"></i> DARK<span>OM</span>
+  </a>
+
+  <!-- SEARCH -->
+  <div class="search-box">
+    <input type="text" placeholder="ابحث عن مدينة، نوع العقار...">
+    <button>بحث</button>
+  </div>
+
+  <!-- AUTH -->
+  <div class="auth-buttons" id="authArea">
+    <a href="login.html" class="auth-btn login">تسجيل دخول</a>
+    <a href="register.html" class="auth-btn register">إنشاء حساب</a>
+  </div>
+
+</header>
+<style>
+
+/* ===== Container ===== */
+.container{
+  max-width:900px;
+  margin:auto;
+  padding:10px;
+}
+
+/* ===== Sections ===== */
+.section{
+  background:white;
+  padding:12px;
+  margin-top:10px;
+  border-radius:10px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.05);
+}
+
+/* ===== Title ===== */
+h1{
+  font-size:20px;
+  margin-bottom:10px;
+}
+
+/* ===== Text ===== */
+p{
+  font-size:13px;
+  line-height:1.5;
+}
+
+/* ===== Specs ===== */
+.specs{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:6px;
+}
+
+.spec{
+  background:#f3f4f6;
+  padding:8px;
+  border-radius:8px;
+  font-size:12px;
+  text-align:center;
+}
+
+/* ===== Price ===== */
+.price{
+  color:#16a34a;
+  font-weight:bold;
+}
+
+/* ===== Images ===== */
+.images{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:6px;
+}
+
+.images img{
+  width:100%;
+  height:80px;
+  object-fit:cover;
+  border-radius:8px;
+}
+
+/* ===== Map ===== */
+.map{
+  width:100%;
+  height:200px;
+  border-radius:10px;
+  border:0;
+}
+
+/* ===== Comments ===== */
+.comments{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:6px;
+}
+
+.comment{
+  background:#f9fafb;
+  padding:8px;
+  border-radius:8px;
+  font-size:12px;
+}
+
+.comment b{
+  color:#16a34a;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 id="title"></h1>
+
+<!-- DESCRIPTION -->
+<div class="section">
+  <h2>📖 وصف العقار</h2>
+  <p id="desc"></p>
+</div>
+
+<!-- SPECS -->
+<div class="section">
+  <h2>📊 التفاصيل</h2>
+
+  <div class="specs">
+    <div class="spec">📏 <span id="area"></span></div>
+    <div class="spec">🚪 <span id="rooms"></span> غرف</div>
+    <div class="spec">🚿 <span id="bath"></span> حمام</div>
+    <div class="spec">🧭 <span id="dir"></span></div>
+    <div class="spec">🏠 <span id="type"></span></div>
+    <div class="spec price" id="price"></div>
+  </div>
+</div>
+<div id="grid" class="properties-grid"></div>
+<!-- IMAGES -->
+<div class="section">
+  <h2>📸 الصور</h2>
+  <div class="images" id="images"></div>
+</div>
+
+<!-- MAP -->
+<div class="section">
+  <h2>📍 الموقع</h2>
+  <iframe id="map" class="map"></iframe>
+</div>
+
+<!-- COMMENTS -->
+<div class="section">
+  <h2>💬 تعليقات المستخدمين</h2>
+  <div class="comments" id="comments"></div>
+</div>
+
+</div>
+
+<script>
+
+// ================= GET DATA =================
+function getProperties(){
+  return JSON.parse(localStorage.getItem("properties")) || [];
+}
+
+function saveProperties(data){
+  localStorage.setItem("properties", JSON.stringify(data));
+}
+
+// ================= GET ID =================
+const id = new URLSearchParams(location.search).get("id");
+
+// ================= INCREASE VIEWS =================
+function addView(){
+
+  let data = getProperties();
+
+  data = data.map(p => {
+    if(String(p.id) === String(id)){
+      p.views = (p.views || 0) + 1;
+    }
+    return p;
+  });
+
+  saveProperties(data);
+}
+
+// ================= LOAD PROPERTY =================
+function load(){
+
+  const data = getProperties();
+  const p = data.find(x => String(x.id) === String(id));
+
+  if(!p){
+    document.body.innerHTML = "<h2 style='text-align:center'>العقار غير موجود</h2>";
+    return;
+  }
+
+  document.getElementById("title").innerText = p.title;
+  document.getElementById("desc").innerText = p.desc || "لا يوجد وصف";
+  document.getElementById("area").innerText = p.area || "-";
+  document.getElementById("rooms").innerText = p.rooms || "-";
+  document.getElementById("bath").innerText = p.bath || "-";
+  document.getElementById("dir").innerText = p.dir || "-";
+  document.getElementById("type").innerText = p.type || "-";
+  document.getElementById("price").innerText = p.price;
+
+  let imgBox = document.getElementById("images");
+  imgBox.innerHTML = "";
+
+  (p.images || [p.image]).forEach(img=>{
+    imgBox.innerHTML += `<img src="${img}">`;
+  });
+
+  document.getElementById("map").src =
+    "https://www.google.com/maps?q=" + p.city + "&output=embed";
+
+  let names = ["أحمد","سارة","محمد","نور","علي","ريم","خالد","لينا"];
+  let reviews = ["رائع 🔥","ممتاز جداً","أنصح به","موقع جميل","سعر مناسب","أفضل اختيار","خدمة ممتازة"];
+
+  let c = document.getElementById("comments");
+  c.innerHTML = "";
+
+  for(let i=0;i<6;i++){
+    c.innerHTML += `
+      <div class="comment">
+        <b>${names[Math.floor(Math.random()*names.length)]}</b>
+        <p>${reviews[Math.floor(Math.random()*reviews.length)]}</p>
+      </div>
+    `;
+  }
+}
+
+// ================= INIT =================
+document.addEventListener("DOMContentLoaded", () => {
+  addView();   // 🔥 يزيد المشاهدات أول ما تفتح الصفحة
+  load();      // يعرض البيانات
+});
+
+</script>
+<script>
+function renderAuth(){
+  const authArea = document.getElementById("authArea");
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  if(user && user.loggedIn){
+    authArea.innerHTML = `
+      <span style="color:white;font-weight:bold;">👋 ${user.name}</span>
+      <button class="auth-btn login" onclick="logout()">خروج</button>
+    `;
+  }
+}
+
+function logout(){
+  localStorage.removeItem("user");
+  location.reload();
+}
+
+document.addEventListener("DOMContentLoaded", renderAuth);
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  enableLiveSearch();
+});
+</script>
+</body>
+</html>

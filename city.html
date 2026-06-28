@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>عقارات المدينة</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<header class="main-header">
+
+  <!-- LOGO -->
+  <a href="index.html#home" class="logo-btn">
+  <i class="fas fa-home"></i>
+  <span>DARKOM</span>
+</a>
+
+
+  <!-- SEARCH -->
+  <div class="search-box">
+    <input type="text" placeholder="ابحث عن مدينة، نوع العقار...">
+    <button>بحث</button>
+  </div>
+
+  <!-- AUTH -->
+  <div class="auth-buttons" id="authArea">
+    <a href="login.html" class="auth-btn login">تسجيل دخول</a>
+    <a href="register.html" class="auth-btn register">إنشاء حساب</a>
+  </div>
+
+</header>
+<body>
+<div class="city-hero homs-bg"></div>
+<h2 id="title" style="text-align:center;margin:20px;"></h2>
+
+<div class="properties-grid" id="grid"></div>
+<div id="grid" class="properties-grid"></div>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const city = new URLSearchParams(location.search).get("city");
+  const data = JSON.parse(localStorage.getItem("properties")) || [];
+
+  const filtered = data.filter(p => p.city === city);
+
+  document.getElementById("title").innerText = "عقارات " + city;
+
+  const grid = document.getElementById("grid");
+  grid.innerHTML = "";
+
+  if(filtered.length === 0){
+    grid.innerHTML = "<p style='text-align:center'>لا توجد عقارات في هذه المدينة</p>";
+    return;
+  }
+
+  filtered.forEach(p => {
+    grid.innerHTML += `
+      <div class="card" onclick="goToDetails(${p.id})">
+        <div class="card-image">
+          <img src="${p.image}">
+        </div>
+        <div class="card-content">
+          <h3>${p.title}</h3>
+          <p>${p.city}</p>
+          <div class="price">${p.price}</div>
+        </div>
+      </div>
+    `;
+  });
+
+});
+
+// انتقال للتفاصيل (مهم جداً)
+function goToDetails(id){
+  window.location.href = "details.html?id=" + id;
+}
+</script>
+<script>
+function renderAuth(){
+  const authArea = document.getElementById("authArea");
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  if(user && user.loggedIn){
+    authArea.innerHTML = `
+      <span style="color:white;font-weight:bold;">👋 ${user.name}</span>
+      <button class="auth-btn login" onclick="logout()">خروج</button>
+    `;
+  }
+}
+
+function logout(){
+  localStorage.removeItem("user");
+  location.reload();
+}
+
+document.addEventListener("DOMContentLoaded", renderAuth);
+const cityBackgrounds = {
+  "دمشق": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Umayyad_Mosque_Damascus.jpg",
+  "ريف دمشق": "https://images.unsplash.com/photo-1566438480900-0609be27a4be",
+  "حلب": "https://media-cdn.tripadvisor.com/media/photo-s/04/4a/f3/4e/aleppo-citadel.jpg",
+  "حمص": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEhHQ0IiWeWMUdLYLd0DVs9Wn1lTOs_SsBiA&s",
+  "حماة": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8ZTZvdTP_h9Zerx5cAhMFooi3o6rCMHFNLw&s",
+  "اللاذقية": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQI9FusJIjz8kLBtaKD0mStLXPnO8GYM1anEg&s",
+  "طرطوس": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTT2hIpqYAXo1K5DwG5iz6fv_ZvQY9TgAXrHQ&s",
+  "درعا": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwPWJjhSL-vlTqHpsjiFuIJT_GZWUq6cmNqA&s",
+  "دير الزور": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCrKr6G8xVFwzLrMNBpGc4tNdq-R88lwXjAg&s",
+  "الرقة": "https://syrianpedia.com/wp-content/uploads/2025/03/baghdad-gate-raqqa-abbasid-architecture-1024x559.webp",
+  "الحسكة": "https://govisitsyria.com/wp-content/uploads/2025/03/%D9%82%D9%84%D8%B9%D8%A9-%D8%AF%D9%85%D8%B4%D9%82-1-450x300.png",
+  "إدلب": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJuP8VD8_qI-m59dZ3dxmYBFLOPNHW76owJg&s",
+  "القنيطرة": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/2a/ec/1c/kenitra.jpg?w=600&h=-1&s=1",
+  "السويداء": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/af/0d/cb/as-suwajda-siria.jpg?w=500&h=500&s=1"
+};
+document.addEventListener("DOMContentLoaded", () => {
+
+  const city = new URLSearchParams(location.search).get("city");
+
+  const bg = cityBackgrounds[city];
+
+  if (bg) {
+    const hero = document.createElement("div");
+    hero.className = "city-hero";
+    hero.style.backgroundImage = `url(${bg})`;
+    document.body.prepend(hero);
+  }
+
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  enableLiveSearch();
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const input = document.querySelector(".search-box input");
+
+  if(!input) return;
+
+  input.addEventListener("input", () => {
+
+    const query = input.value.trim().toLowerCase();
+
+    const data = JSON.parse(localStorage.getItem("properties")) || [];
+
+    const filtered = data.filter(p => {
+
+      const text = `
+        ${p.title || ""}
+        ${p.city || ""}
+        ${p.type || ""}
+      `.toLowerCase();
+
+      return text.includes(query);
+    });
+
+    render(filtered);
+  });
+
+});
+</script>
+</body>
+</html>

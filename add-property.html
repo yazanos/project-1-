@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>إضافة عقار - DARKOM</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+
+<body>
+
+
+  <header class="main-header">
+<div class="auth-buttons" id="authArea"></div>
+  <!-- LOGO (زر للرئيسية) -->
+  <a href="index.html#home" class="logo-btn">
+    <i class="fas fa-home"></i> DARK<span>OM</span>
+  </a>
+
+  <!-- SEARCH BAR -->
+  <div class="search-box">
+    <input type="text" placeholder="ابحث عن مدينة، نوع العقار...">
+    <button>بحث</button>
+  </div>
+
+  <!-- AUTH BUTTONS -->
+  <div class="auth-buttons">
+    <a href="login.html" class="auth login">دخول</a>
+    <a href="register.html" class="auth register">إنشاء حساب</a>
+  </div>
+
+</header>>
+  </nav>
+</header>
+
+<!-- ================= FORM ================= -->
+<section class="properties">
+
+<div class="container">
+
+  <h2 class="section-title">إضافة عقار جديد</h2>
+
+  <div class="card">
+
+    <div class="card-content">
+
+      <!-- TITLE -->
+      <input type="text" placeholder="عنوان العقار" style="width:100%; padding:12px; margin-bottom:10px;">
+
+      <!-- CITY + TYPE -->
+      <div style="display:flex; gap:10px;">
+        <select style="flex:1; padding:12px;">
+          <option>المدينة</option>
+          <option>دمشق</option>
+          <option>حلب</option>
+          <option>حمص</option>
+        </select>
+
+        <select style="flex:1; padding:12px;">
+          <option>نوع العقار</option>
+          <option>شقة</option>
+          <option>فيلا</option>
+          <option>منزل</option>
+        </select>
+      </div>
+
+      <!-- PRICE -->
+      <input type="number" placeholder="السعر" style="width:100%; padding:12px; margin-top:10px;">
+
+      <!-- IMAGES -->
+      <label style="display:block; margin:10px 0;">📷 رفع صور العقار</label>
+      <input type="file" multiple style="margin-bottom:10px;">
+
+      <!-- DESCRIPTION -->
+      <textarea placeholder="وصف العقار" style="width:100%; padding:12px; height:120px;"></textarea>
+
+      <!-- FEATURES -->
+      <h4 style="margin-top:10px;">المرافق</h4>
+
+      <label><input type="checkbox"> مصعد</label>
+      <label><input type="checkbox"> مسبح</label>
+      <label><input type="checkbox"> حديقة</label>
+      <label><input type="checkbox"> كراج</label>
+
+      <!-- LOCATION -->
+      <input type="text" placeholder="رابط Google Maps" style="width:100%; padding:12px; margin-top:10px;">
+
+      <!-- CONTACT -->
+      <input type="text" placeholder="رقم الهاتف" style="width:100%; padding:12px; margin-top:10px;">
+
+      <!-- BUTTON -->
+      <br><br>
+
+      <button class="btn" onclick="publishProperty()">
+  نشر العقار
+</button>
+
+<script src="app.js"></script>
+
+<script>
+function publishProperty() {
+
+  const property = {
+    id: generateId(),
+    title: document.querySelector("input[type='text']").value,
+    city: "دمشق",
+    type: "شقة",
+    price: document.querySelector("input[type='number']").value,
+    image: "https://placehold.co/400x300",
+    views: 0
+  };
+
+  addProperty(property);
+
+  alert("تم نشر العقار 🚀");
+
+  window.location.href = "dashboard.html";
+}
+</script>
+
+</script>
+<script>
+function revealOnScroll() {
+  const elements = document.querySelectorAll('.reveal');
+
+  for (let el of elements) {
+    const windowHeight = window.innerHeight;
+    const elementTop = el.getBoundingClientRect().top;
+
+    if (elementTop < windowHeight - 100) {
+      el.classList.add('active');
+    }
+  }
+}
+
+window.addEventListener('scroll', revealOnScroll);
+window.addEventListener('load', revealOnScroll);
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  enableLiveSearch();
+});
+document.addEventListener("DOMContentLoaded", () => {
+  renderAuth();
+});
+
+function renderAuth() {
+  const authArea = document.getElementById("authArea");
+  if (!authArea) return;
+
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  if (user && user.loggedIn) {
+    authArea.innerHTML = `
+      <div class="user-menu">
+        <img src="https://i.pravatar.cc/40" class="user-avatar" onclick="toggleMenu()">
+        <div class="user-dropdown" id="userDropdown">
+          <p>${user.name}</p>
+          <a href="#">ملفي</a>
+          <a href="#">إعدادات</a>
+          <a href="#">إعلاناتي</a>
+          <a href="#">إضافة إعلان</a>
+          <button onclick="logout()">تسجيل خروج</button>
+        </div>
+      </div>
+    `;
+  } else {
+    authArea.innerHTML = `
+      <a href="login.html" class="auth-btn">تسجيل دخول</a>
+      <a href="register.html" class="auth-btn">إنشاء حساب</a>
+    `;
+  }
+}
+
+function logout() {
+  localStorage.removeItem("user");
+  location.reload();
+}
+
+function toggleMenu() {
+  const menu = document.getElementById("userDropdown");
+  menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+</script>
+
+</body>
+</html>

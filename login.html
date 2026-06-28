@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>تسجيل الدخول - DARKOM</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="auth-page no-search">
+
+<!-- HEADER -->
+<header class="main-header">
+
+  <a href="index.html#home" class="logo-btn">
+    <i class="fas fa-home"></i>
+    <span>DARKOM</span>
+  </a>
+
+  <div class="search-box">
+    <input type="text" placeholder="ابحث عن مدينة أو نوع عقار...">
+    <button>بحث</button>
+  </div>
+
+  <!-- أزرار الدخول (سيتم تغييرها تلقائياً) -->
+  <div class="auth-buttons" id="authArea"></div>
+
+</header>
+
+<!-- LOGIN BOX -->
+<div class="auth-wrapper">
+
+  <div class="auth-form">
+
+    <h1>تسجيل الدخول</h1>
+    <p>مرحباً بك في DARKOM</p>
+
+    <input type="text" placeholder="اسم المستخدم أو البريد">
+    <input type="password" placeholder="كلمة المرور">
+
+    <div class="auth-options">
+      <label>
+        <input type="checkbox"> تذكرني
+      </label>
+
+      <a href="#">نسيت كلمة المرور؟</a>
+    </div>
+
+<button onclick="login()">دخول</button>
+    <p style="margin-top:10px;">
+      ليس لديك حساب؟
+      <a href="register.html" style="color:#16a34a;">إنشاء حساب</a>
+    </p>
+
+  </div>
+
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  renderAuth();
+});
+
+function login(){
+
+  const form = document.querySelector(".auth-form");
+  const inputs = form.querySelectorAll("input");
+
+  const name = inputs[0].value;
+  const password = inputs[1].value;
+
+  if(!name || !password){
+    alert("رجاءً املأ جميع الحقول");
+    return;
+  }
+
+  localStorage.setItem("user", JSON.stringify({
+    name: name,
+    loggedIn: true
+  }));
+
+  window.location.href = "index.html";
+}
+
+
+// عرض الهيدر
+function renderAuth(){
+
+  const authArea = document.getElementById("authArea");
+  if(!authArea) return;
+
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  if(user && user.loggedIn){
+    authArea.innerHTML = `
+      <span style="color:white;font-weight:bold;">
+        👋 ${user.name}
+      </span>
+      <button class="auth-btn login" onclick="logout()">خروج</button>
+    `;
+  } else {
+    authArea.innerHTML = `
+      <a href="login.html" class="auth-btn login">دخول</a>
+      <a href="register.html" class="auth-btn register">إنشاء حساب</a>
+    `;
+  }
+}
+
+function logout(){
+  localStorage.removeItem("user");
+  location.reload();
+}
+</script>
+<script>
+function login(){
+
+  const inputs = document.querySelectorAll(".auth-form input");
+
+  const name = inputs[0].value;
+  const password = inputs[1].value;
+
+  if(!name || !password){
+    alert("رجاءً املأ جميع الحقول");
+    return;
+  }
+
+  localStorage.setItem("user", JSON.stringify({
+    name: name,
+    loggedIn: true
+  }));
+
+  window.location.href = "index.html";
+}
+
+</script>
+
+
+</body>
+</html> 
